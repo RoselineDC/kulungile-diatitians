@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, TouchEvent } from "react";
-import { heroSlides } from "@/lib/hero-slides";
+import { heroSlides } from "../../lib/hero-slides";
 import CarouselControls from "./CarouselControls";
 import HeroSlide from "./HeroSlide";
 import SlideIndicators from "./SlideIndicators";

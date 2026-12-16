@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HiH3, HiOutlineArrowRight } from "react-icons/hi2";
-import type { Slide } from "@/lib/hero-slides";
+import type { Slide } from "../../lib/hero-slides";
 
 type Props = {
   slide: Slide;
