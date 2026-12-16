@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-forest: #14421a;
+  --color-leaf: #3f7a2f;
+  --color-mist: #eef4ea;
+  --color-paper: #fbfbfb;
+  --font-sans: var(--font-figtree);
+  --font-serif: var(--font-source-serif);
+}
+
+body {
+  @apply bg-paper text-forest font-sans antialiased;
+}
