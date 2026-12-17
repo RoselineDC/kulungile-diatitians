@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "./globals.css";
 import HeroCarousel from "@/components/layout/HeroCarousel";
+import ServicesSection from "@/components/layout/ServicesSection";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
 const sourceSerif = Source_Serif_4({ subsets: ["latin"], variable: "--font-source-serif" });
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         
         <HeroCarousel />
         <WhatsAppButton />
+        <ServicesSection />
       </body>
     </html>
   );
