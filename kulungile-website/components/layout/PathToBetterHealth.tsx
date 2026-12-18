@@ -1,13 +1,22 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+
+// Static imports: Next.js reads the real width/height, so there is no layout shift.
+// Add one import per photo, then point each step's `image` at it.
+import assessmentImg from "../../public/forms/Firstform.jpg";
+import bookingImg from "../../public/forms/book.jpg";
+import consultationImg from "../../public/forms/consult.jpg";
+import planImg from "../../public/forms/plan.jpg";
+import actionImg from "../../public/forms/action.jpg";
+import followUpImg from "../../public/forms/support.jpg";
 
 type JourneyStep = {
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData | string;
   alt: string;
 };
 
@@ -18,42 +27,42 @@ const STEPS: JourneyStep[] = [
     title: "Book Your Appointment",
     description:
       "Choose a consultation time that works for you, whether you prefer to meet in person or connect online. Your journey towards more personalised nutrition care starts with a booking.",
-    image: "/images/journey/01-book-appointment.jpg",
+    image: bookingImg,
     alt: "A woman scheduling a consultation appointment on her phone",
   },
   {
     title: "Complete Your Assessment",
     description:
       "Before your consultation, complete a health and lifestyle questionnaire. This gives your dietitian valuable insight into your health background, eating habits and individual needs ahead of your appointment.",
-    image: "/images/journey/02-assessment.jpg",
+    image: assessmentImg,
     alt: "A person filling in a health and lifestyle questionnaire at a table",
   },
   {
     title: "Your Nutrition Consultation",
     description:
       "Meet with your dietitian to discuss your health, lifestyle, eating habits and nutrition goals. Together, you will review your assessment and explore an approach that considers your circumstances and priorities.",
-    image: "/images/journey/03-consultation.jpg",
+    image: consultationImg,
     alt: "A dietitian in conversation with a client in a warm consultation room",
   },
   {
     title: "Receive Your Personalised Plan",
     description:
       "Following your consultation, your dietitian will develop a nutrition plan tailored to your health needs, personal goals, food preferences and everyday lifestyle. Your recommendations will be designed around what is practical and appropriate for you.",
-    image: "/images/journey/04-personalised-plan.jpg",
+    image: planImg,
     alt: "A dietitian reviewing a personalised meal plan with a client",
   },
   {
     title: "Put Your Plan into Action",
     description:
       "Turn your nutrition recommendations into everyday habits with practical guidance, meal strategies and realistic goals. Progress is approached one step at a time, helping you build changes that fit your routine and can be maintained over time.",
-    image: "/images/journey/05-put-plan-into-action.jpg",
+    image: actionImg,
     alt: "Someone preparing a balanced meal with fresh vegetables in a home kitchen",
   },
   {
     title: "Ongoing Support & Follow-Up",
     description:
       "Continue your journey with follow-up consultations to review progress, discuss challenges and make appropriate adjustments to your nutrition plan. You receive continued guidance as your needs and goals evolve.",
-    image: "/images/journey/06-follow-up.jpg",
+    image: followUpImg,
     alt: "A dietitian and client smiling during a follow-up consultation",
   },
 ];
