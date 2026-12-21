@@ -1,8 +1,16 @@
-import Image from "next/image";
+
+import HeroCarousel from "@/components/layout/HeroCarousel";
+import ServicesSection from "@/components/layout/ServicesSection";
+import PathToBetterHealth from "@/components/layout/PathToBetterHealth";
+import About from "@/components/layout/About";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-    </div>
+    <>
+      <HeroCarousel />
+      <ServicesSection />
+      <PathToBetterHealth />
+      <About />
+    </>
   );
 }
