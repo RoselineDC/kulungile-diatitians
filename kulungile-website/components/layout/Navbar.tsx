@@ -16,9 +16,9 @@ import { bookHref, navItems } from "@/lib/navigation";
 import logo from "../../public/logo.jpg"
 
 const utilityLinks = [
-  { label: "My Account", href: "/account", Icon: HiOutlineUserCircle },
-  { label: "Help and FAQ", href: "/faq", Icon: HiOutlineQuestionMarkCircle },
-  { label: "Our location", href: "/location", Icon: HiOutlineMapPin },
+  // { label: "My Account", href: "/me", Icon: HiOutlineUserCircle },
+  { label: "Help and FAQ", href: "/ask", Icon: HiOutlineQuestionMarkCircle },
+  { label: "Our location", href: "/areas", Icon: HiOutlineMapPin },
 ];
 
 export default function Navbar() {

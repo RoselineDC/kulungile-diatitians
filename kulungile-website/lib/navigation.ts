@@ -9,10 +9,10 @@ export const navItems: NavItem[] = [
     label: "Services",
     href: "/services",
     children: [
-      { label: "Programmes", href: "/services/programmes" },
+      { label: "Programmes", href: "/services" },
       { label: "Fees", href: "/services/fees" },
-      { label: "Medical Aid", href: "/services/medical-aid" },
-      { label: "For Business & Sports", href: "/services/business-sports" },
+      { label: "Medical Aid", href: "/services/fees#medical-aid" },
+      { label: "For Business & Sports", href: "/services#business-sports" },
     ],
   },
   { label: "Products", href: "/products" },
@@ -22,7 +22,7 @@ export const navItems: NavItem[] = [
 ];
 
 // Book Now goes to the contact page until the booking pop-up is built
-export const bookHref = "/contact";
+export const bookHref = "/booking";
 
 // Add the practice number: country code first, digits only
-export const whatsappNumber = "";
+export const whatsappNumber = "+27834803039";

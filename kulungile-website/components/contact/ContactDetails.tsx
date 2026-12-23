@@ -60,11 +60,11 @@ export default function ContactDetails() {
         {CONTACT.address ? (
           <>
             <address className="not-italic">{CONTACT.address}</address>
-            {directionsHref ? (
+            {/* {directionsHref ? (
               <a href={directionsHref} target="_blank" rel="noopener noreferrer" className={link}>
                 Get directions<span className="sr-only"> (opens in a new tab)</span>
               </a>
-            ) : null}
+            ) : null} */}
           </>
         ) : (
           <Placeholder>Practice address to be added</Placeholder>

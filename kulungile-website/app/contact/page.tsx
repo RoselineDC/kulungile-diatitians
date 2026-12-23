@@ -61,7 +61,7 @@ export default function ContactPage() {
       </section>
 
       {/* Location: only when a confirmed address exists */}
-      {CONTACT.address ? (
+      {/* {CONTACT.address ? (
         <section id="location" aria-labelledby="location-heading" className="bg-mist py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
             <h2 id="location-heading" className="font-serif text-3xl font-semibold text-forest sm:text-4xl">Find us</h2>
@@ -85,7 +85,7 @@ export default function ContactPage() {
             ) : null}
           </div>
         </section>
-      ) : null}
+      ) : null} */}
     </main>
   );
 }

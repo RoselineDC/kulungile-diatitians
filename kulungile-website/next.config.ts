@@ -15,6 +15,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/services/medical-aid",
+        destination: "/services/fees#medical-aid",
+        permanent: true,
+      },
+      {
+        source: "/services/business-sports",
+        destination: "/services/fees#group-programmes",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

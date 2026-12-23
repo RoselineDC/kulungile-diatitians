@@ -9,8 +9,7 @@ import type { StaticImageData } from "next/image";
 export type FooterLink = { label: string; href: string | null };
 
 export const LOGO: { src: StaticImageData | string; alt: string } = {
-  // TODO: point at the official logo asset (or use a static import).
-  src: "/assets/logo.png",
+  src: "/",
   alt: "Kulungile – It Is Well Dietitians logo",
 };
 
@@ -33,31 +32,30 @@ export const EXPLORE_LINKS: FooterLink[] = [
 
 // TODO: add the real routes once these pages exist.
 export const HELPFUL_LINKS: FooterLink[] = [
-  { label: "Frequently Asked Questions", href: null },
-  { label: "Location", href: null },
-  { label: "Book an Appointment", href: null },
-  { label: "My Account", href: null },
+  { label: "Frequently Asked Questions", href: "/ask" },
+  { label: "Location", href:"/areas" },
+  { label: "Book an Appointment", href: "/booking" },
+  { label: "My Account", href: "/me" },
 ];
 
 /** Booking route for the footer CTA. TODO: set when the booking page exists. */
-export const BOOKING_HREF: string | null = null;
-
+export const BOOKING_HREF = "/booking";
 // TODO: fill in confirmed practice details only.
 export const CONTACT = {
-  phone: null as string | null, // e.g. "+27 00 000 0000"
-  email: null as string | null, // e.g. "hello@example.com"
-  whatsappNumber: null as string | null, // digits with country code, e.g. "27000000000"
-  address: null as string | null,
+  phone:"+27 83480 3039", // e.g. "+27 00 000 0000"
+  email:"Melissa.ndlovhu@kulungiledieticians.co.za", // e.g. "hello@example.com"
+  whatsappNumber:"+27 83480 3039", // digits with country code, e.g. "27000000000"
+  address: "Mobile Consultation Locations",
 };
 
 // TODO: add only the profiles the practice actually uses.
 export const SOCIALS = {
-  facebook: null as string | null,
-  instagram: null as string | null,
-  linkedin: null as string | null,
+  facebook: "https://www.facebook.com/your-page",
+  instagram: "https://www.instagram.com/your-account",
+  linkedin: "https://www.linkedin.com/company/your-company",
 };
 
 export const LEGAL_LINKS: FooterLink[] = [
-  { label: "Privacy Policy", href: null },
-  { label: "Terms & Conditions", href: null },
+  { label: "Privacy Policy", href:"/privacy" },
+  { label: "Terms & Conditions", href: "/terms" },
 ];
