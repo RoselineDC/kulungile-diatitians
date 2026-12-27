@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/about/Reveal";
@@ -19,14 +20,17 @@ const ENQUIRY_PRESETS: Record<string, string> = {
 
 type SearchParams = { enquiry?: string };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams?: Promise<SearchParams> | SearchParams;
-}) {
-  const sp = (await searchParams) ?? {};
-  const initialEnquiryType = sp.enquiry ? ENQUIRY_PRESETS[sp.enquiry] : undefined;
+/**
+ * Reads the URL inside its own async component so the rest of the page can be
+ * prerendered. The Suspense fallback is the same form without a preset.
+ */
+async function PresetContactForm({ searchParams }: { searchParams: Promise<SearchParams> }) {
+  const { enquiry } = await searchParams;
+  const initialEnquiryType = enquiry ? ENQUIRY_PRESETS[enquiry] : undefined;
+  return <ContactForm initialEnquiryType={initialEnquiryType} />;
+}
 
+export default function ContactPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   return (
     <main>
       {/* Intro */}
@@ -69,7 +73,9 @@ export default async function ContactPage({
               For questions about our services. Ready to schedule a consultation? Use the{" "}
               <Link href={ROUTES.booking} className="font-medium text-forest underline underline-offset-4 hover:text-leaf">booking page</Link>.
             </p>
-            <ContactForm initialEnquiryType={initialEnquiryType} />
+            <Suspense fallback={<ContactForm />}>
+              <PresetContactForm searchParams={searchParams} />
+            </Suspense>
           </div>
         </div>
       </section>
