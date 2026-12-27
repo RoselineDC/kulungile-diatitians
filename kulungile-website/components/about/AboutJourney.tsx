@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import Reveal from "./Reveal";
-import Portrait from "@/public/about/Portrait.png"
+import Portrait from "@/public/about/graduation.jpeg"
 import { BRAND_GRADIENT, IMAGES } from "./aboutContent";
 
 type Props = {

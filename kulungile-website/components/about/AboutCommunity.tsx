@@ -7,7 +7,7 @@ import {
   COMMUNITY_PHOTOS,
   IMAGES,
 } from "./aboutContent";
-import community from "@/public/about/community.jpeg"
+import community from "@/public/about/reach.jpeg"
 
 export default function AboutCommunity() {
   return (
@@ -67,7 +67,7 @@ export default function AboutCommunity() {
               />
               </div>
               <figcaption className="absolute bottom-4 left-4 rounded-full bg-paper/95 px-4 py-1.5 text-sm font-medium text-forest">
-                The clinic garden project
+                The Community Nutrition awareness seminar
               </figcaption>
             </figure>
           </Reveal>

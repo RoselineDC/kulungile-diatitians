@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // Static import so Next.js knows the real image size (no layout shift).
-import aboutImg from "../../public/about/mellissa.png";
+import aboutImg from "../../public/about/about.jpeg";
 
 /** Reveals content once, when it first enters the viewport. */
 function useInView<T extends HTMLElement>() {

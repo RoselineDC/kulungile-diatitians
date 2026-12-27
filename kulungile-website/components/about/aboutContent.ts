@@ -7,7 +7,7 @@ export type AboutImage = { src: ImageSource; alt: string };
  * Booking destination used by the closing CTA.
  * TODO: replace "#" with the real booking route once it exists.
  */
-export const BOOKING_HREF = "#";
+export const BOOKING_HREF = "/booking";
 
 /** Brand gradient used for circles, offset blocks and badges. */
 export const BRAND_GRADIENT =

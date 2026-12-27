@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Reveal from "./Reveal";
-import FOUNDER from "@/public/about/founder.png"
+import FOUNDER from "@/public/about/about.jpeg"
 import { BRAND_GRADIENT, IMAGES } from "./aboutContent";
 
 export default function AboutHero() {
@@ -42,7 +42,7 @@ export default function AboutHero() {
                 fill
                 priority
                 sizes="(min-width: 1024px) 480px, (min-width: 640px) 448px, 90vw"
-                className="object-contain object-top"
+                className="object-cover object-top"
               />
             </div>
           </div>

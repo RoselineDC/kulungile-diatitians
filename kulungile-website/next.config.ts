@@ -16,19 +16,12 @@ const nextConfig: NextConfig = {
     },
   },
   async redirects() {
-    return [
-      {
-        source: "/services/medical-aid",
-        destination: "/services/fees#medical-aid",
-        permanent: true,
-      },
-      {
-        source: "/services/business-sports",
-        destination: "/services/fees#group-programmes",
-        permanent: true,
-      },
-    ];
-  },
+  return [
+    { source: "/services/medical-aid", destination: "/services/fees#medical-aid", permanent: true },
+    { source: "/services/business-sports", destination: "/services/fees#group-programmes", permanent: true },
+    { source: "/services/programmes", destination: "/services#business-sports", permanent: true },
+  ];
+},
 };
 
 export default nextConfig;

@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { CreditCard, Landmark } from "lucide-react";
+import { FaCreditCard, FaUniversity } from "react-icons/fa";
+import Reveal from "@/components/about/Reveal";
+import { ROUTES } from "@/components/contact/contactConfig";
+import ClosingCta from "@/components/shared/ClosingCta";
+import ImageFrame from "@/components/shared/ImageFrame";
+import NumberedSteps from "@/components/shared/NumberedSteps";
 
 export const metadata: Metadata = {
   title: "Fees, Medical Aid & Group Programmes | Kulungile Dietitians",
@@ -10,217 +13,337 @@ export const metadata: Metadata = {
     "Explore nutrition consultation fees, medical aid information and tailored nutrition programmes for businesses, organisations and sports teams at Kulungile Dietitians.",
 };
 
-// Add approved photos to public/service and set their paths. Empty shows a plain panel.
-const images = {
-  hero: "/service/vegetables.jpg",
-  individual: "",
-  medicalAid: "",
-  corporate: "",
-  group: "",
+/* Photography: use approved Kulungile photos where possible, otherwise licensed imagery.
+   For static imports: import img from "@/public/fees/hero.jpg" and use `src: img`. */
+const IMAGES = {
+  hero: { src: "/fees/hero.jpg", alt: "A dietitian speaking with a client about their nutrition consultation" },
+  individual: { src: "/fees/individual.jpg", alt: "A dietitian consulting with a client in a welcoming setting" },
+  medicalAid: { src: "/fees/medical-aid.jpg", alt: "A tidy desk with healthcare paperwork and a notebook" },
+  corporate: { src: "/fees/corporate.jpg", alt: "Colleagues taking part in a workplace nutrition session" },
+  group: { src: "/fees/group.jpg", alt: "A sports team enjoying a healthy meal together" },
 };
 
-const serif = "font-[family-name:var(--font-source-serif-4,serif)] font-medium";
-const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#3F7A2F]";
-const wrap = "mx-auto max-w-[1200px] px-6 sm:px-8";
-const h2 = `${serif} text-3xl leading-tight sm:text-4xl`;
-const sub = `${serif} mt-3 text-xl text-[#3F7A2F]`;
-const primary = `inline-block rounded-full bg-[#14421A] px-7 py-3 font-semibold text-white transition-colors hover:bg-[#3F7A2F] ${focus}`;
-
-const pathways = [
-  ["Individual consultations", "#individual-fees"],
-  ["Medical aid", "#medical-aid"],
-  ["Businesses, groups and teams", "#corporate-programmes"],
-];
-
-const individualSteps = [
-  ["Choose Your Consultation", "Decide whether you prefer a mobile in-person consultation or an online consultation."],
-  ["Submit Your Booking Request", "Provide your contact information and preferred consultation arrangements. For in-person consultations, provide your preferred location and suburb."],
-  ["Receive Your Fees and Confirmation", "The practice reviews your request, communicates the applicable consultation fee and confirms the appointment and location arrangements."],
-  ["Attend Your Consultation", "Meet the dietitian at the agreed location or attend your online consultation."],
-];
-
-const groupSteps = [
-  ["Tell Us About Your Requirements", "Share whether you represent a business, organisation, sports team or other group."],
-  ["Discuss Your Objectives", "Provide information about your group size, objectives and the type of nutrition support you are interested in."],
-  ["Receive a Proposed Arrangement", "The practice can discuss suitable programme arrangements and applicable pricing based on your requirements."],
-  ["Confirm Your Programme", "Once the details have been agreed upon, the arrangements can be confirmed."],
-];
-
-function Photo({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
-  return (
-    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#dfe8da]">
-      {src && <Image src={src} alt={alt} fill priority={priority} sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}
-    </div>
-  );
-}
-
-function Split({ id, image, alt, flip, tint, children }: { id: string; image: string; alt: string; flip?: boolean; tint?: string; children: ReactNode }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`scroll-mt-28 ${tint ?? ""}`}>
-      <div className={`${wrap} grid items-center gap-10 py-20 md:grid-cols-2 md:gap-20`}>
-        <div className={flip ? "md:order-2" : ""}>
-          <Photo src={image} alt={alt} />
-        </div>
-        <div className="space-y-4 leading-relaxed">{children}</div>
-      </div>
-    </section>
-  );
-}
+const eyebrow = "text-sm font-medium uppercase tracking-[0.18em] text-leaf";
+const h2 = "font-serif text-3xl font-semibold leading-tight tracking-tight text-forest sm:text-4xl lg:text-5xl";
+const sub = "mt-4 font-serif text-xl italic leading-snug text-leaf sm:text-2xl";
+const body = "text-base leading-relaxed text-forest/80 sm:text-lg";
+const linkClass =
+  "rounded-sm font-medium text-forest underline decoration-leaf underline-offset-4 outline-none hover:text-leaf focus-visible:ring-2 focus-visible:ring-leaf";
+const btnPrimary =
+  "inline-flex items-center justify-center rounded-full bg-forest px-8 py-3.5 text-base font-medium text-white shadow-sm outline-none motion-safe:transition-colors motion-safe:duration-300 hover:bg-leaf focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2";
 
 function List({ items }: { items: string[] }) {
   return (
-    <ul className="list-disc space-y-2 pl-5 marker:text-[#3F7A2F]">
-      {items.map((item) => (
-        <li key={item}>{item}</li>
+    <ul className="mt-4 space-y-2.5">
+      {items.map((i) => (
+        <li key={i} className="relative pl-5 text-[15px] leading-relaxed text-forest/85 sm:text-base">
+          <span aria-hidden="true" className="absolute left-0 top-[0.65em] h-1.5 w-1.5 rounded-full bg-leaf" />
+          {i}
+        </li>
       ))}
     </ul>
   );
 }
 
-function Path({ title, steps, href, cta }: { title: string; steps: string[][]; href: string; cta: string }) {
-  return (
-    <div className="flex flex-col">
-      <h3 className={`${serif} mb-6 text-2xl`}>{title}</h3>
-      <ol className="mb-8">
-        {steps.map(([name, text], i) => (
-          <li key={name} className="flex gap-5 border-t border-[#14421A]/20 py-6">
-            <span className={`${serif} text-2xl text-[#3F7A2F]`}>0{i + 1}</span>
-            <div>
-              <h4 className="font-semibold">{name}</h4>
-              <p className="mt-2 leading-relaxed">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <Link href={href} className={`${primary} mt-auto self-start`}>{cta}</Link>
-    </div>
-  );
-}
+const MEDICAL_AID_POINTS = [
+  "Whether dietitian consultations are covered",
+  "Whether you have available benefits",
+  "Any applicable benefit limits",
+  "Whether pre-authorisation is required",
+  "Whether payment is made directly or through reimbursement",
+];
+
+const CORPORATE_AREAS = [
+  "Workplace nutrition education",
+  "Employee wellness programmes",
+  "Corporate nutrition talks",
+  "Group nutrition workshops",
+  "Nutrition awareness initiatives",
+  "Tailored nutrition programmes for organisations",
+];
+
+const GROUP_AREAS = [
+  "Group nutrition education",
+  "Sports nutrition guidance",
+  "Team nutrition workshops",
+  "Nutrition guidance for athletes",
+  "Group consultation arrangements",
+  "Nutrition awareness and healthy eating sessions",
+];
+
+const PATH_A = [
+  { title: "Choose Your Consultation", description: "Decide whether you prefer a mobile in-person consultation or an online consultation." },
+  { title: "Submit Your Booking Request", description: "Provide your contact information and preferred consultation arrangements. For in-person consultations, provide your preferred location and suburb." },
+  { title: "Receive Your Fees and Confirmation", description: "The practice reviews your request, communicates the applicable consultation fee and confirms the appointment and location arrangements." },
+  { title: "Attend Your Consultation", description: "Meet the dietitian at the agreed location or attend your online consultation." },
+];
+
+const PATH_B = [
+  { title: "Tell Us About Your Requirements", description: "Share whether you represent a business, organisation, sports team or other group." },
+  { title: "Discuss Your Objectives", description: "Provide information about your group size, objectives and the type of nutrition support you are interested in." },
+  { title: "Receive a Proposed Arrangement", description: "The practice can discuss suitable programme arrangements and applicable pricing based on your requirements." },
+  { title: "Confirm Your Programme", description: "Once the details have been agreed upon, the arrangements can be confirmed." },
+];
 
 export default function FeesPage() {
   return (
-    <main className="bg-[#fbfbfb] text-[#14421A]">
-      <style>{`@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }`}</style>
-
-      <header className={`${wrap} grid items-center gap-12 py-16 md:grid-cols-2 md:py-28`}>
-        <div>
-          <p className="mb-4 text-sm font-semibold tracking-[0.2em] text-[#3F7A2F]">FEES &amp; PROGRAMMES</p>
-          <h1 className={`${serif} text-4xl leading-tight sm:text-5xl`}>Nutrition Care That Works for You, Your Team and Your Organisation.</h1>
-          <p className="mt-6 leading-relaxed">
-            Whether you are considering an individual nutrition consultation, exploring your medical aid options or looking for nutrition support for a group or organisation, Kulungile – It Is Well Dietitians is here to help.
-          </p>
-          <p className="mt-4 leading-relaxed">
-            We aim to make the process clear and straightforward, with consultation fees and programme arrangements discussed according to your individual or organisational needs.
-          </p>
-          <nav aria-label="Choose your pathway" className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-            {pathways.map(([label, href]) => (
-              <a key={href} href={href} className={`font-semibold underline decoration-[#3F7A2F] underline-offset-8 ${focus}`}>{label}</a>
-            ))}
-          </nav>
-        </div>
-        <Photo src={images.hero} alt="Colourful fresh fruit and vegetables" priority />
-      </header>
-
-      <Split id="individual-fees" image={images.individual} alt="A nutrition consultation" tint="bg-[#f7f3ea]">
-        <h2 id="individual-fees-title" className={h2}>Understanding Your Consultation Fees</h2>
-        <p className={sub}>Personalised Nutrition Consultations</p>
-        <p>Every individual’s nutritional needs are different. For this reason, consultation arrangements are discussed with you during the booking process.</p>
-        <p>When you submit an appointment request, the practice will provide the applicable consultation fee and relevant information before confirming your appointment. A booking request does not automatically confirm an appointment.</p>
-        <p>Individual consultations are available as mobile in-person or online consultations.</p>
-        <p>For mobile consultations, the dietitian travels to meet clients at a mutually agreed location after the appointment and location have been reviewed and confirmed.</p>
-        <p>Online consultations are also available for clients who prefer remote nutrition guidance.</p>
-        <p className="border-l-2 border-[#3F7A2F] pl-4 text-sm">
-          Mobile consultations are by appointment across Pretoria and Johannesburg, with each location confirmed individually and no additional travel fees within confirmed arrangements.{" "}
-          <Link href="/areas" className={`underline ${focus}`}>Areas we serve</Link>
-        </p>
-        <Link href="/booking" className={primary}>Book an Appointment</Link>
-      </Split>
-
-      <Split id="medical-aid" image={images.medicalAid} alt="Healthcare paperwork on a desk" flip>
-        <h2 id="medical-aid-title" className={h2}>Medical Aid Accepted</h2>
-        <p className={sub}>Making Nutrition Care More Accessible.</p>
-        <p>Kulungile – It Is Well Dietitians accepts medical aid. Depending on your medical aid scheme and plan, you may be able to use your available benefits towards your nutrition consultations.</p>
-        <p>Please contact your medical aid provider before your appointment to understand your available benefits and any requirements. Ask:</p>
-        <List items={[
-          "Are dietitian consultations covered?",
-          "Do I have available benefits?",
-          "Are there any benefit limits?",
-          "Is pre-authorisation required?",
-          "Is payment made directly or through reimbursement?",
-        ]} />
-        <p className="border-l-2 border-[#3F7A2F] pl-4 text-sm">Medical aid benefits and coverage vary depending on your scheme and plan. Acceptance of medical aid does not guarantee that every consultation will be covered.</p>
-      </Split>
-
-      <section id="payment-methods" aria-labelledby="payment-methods-title" className="scroll-mt-28 border-y border-[#14421A]/15">
-        <div className={`${wrap} flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between`}>
-          <div>
-            <h2 id="payment-methods-title" className={`${serif} text-2xl`}>Convenient Payment Options</h2>
-            <p className="mt-2">Kulungile accepts the following payment methods:</p>
-          </div>
-          <ul className="flex flex-wrap gap-10 font-semibold">
-            <li className="flex items-center gap-3"><Landmark aria-hidden="true" />EFT (Electronic Funds Transfer)</li>
-            <li className="flex items-center gap-3"><CreditCard aria-hidden="true" />Card payments</li>
-          </ul>
+    <main>
+      {/* 1. Hero */}
+      <section aria-labelledby="fees-heading" className="overflow-x-clip bg-mist py-14 sm:py-20 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:px-10">
+          <Reveal>
+            <p className={eyebrow}>Fees &amp; Programmes</p>
+            <h1 id="fees-heading" className="mt-4 font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-forest sm:text-5xl lg:text-[3.4rem]">
+              Nutrition Care That Works for You, Your Team and Your Organisation.
+            </h1>
+            <div className={`mt-6 max-w-xl space-y-4 ${body}`}>
+              <p>
+                Whether you are considering an individual nutrition consultation,
+                exploring your medical aid options or looking for nutrition
+                support for a group or organisation, Kulungile &ndash; It Is
+                Well Dietitians is here to help.
+              </p>
+              <p>
+                We aim to make the process clear and straightforward, with
+                consultation fees and programme arrangements discussed according
+                to your individual or organisational needs.
+              </p>
+            </div>
+            <nav aria-label="Choose your pathway" className="mt-8">
+              <ul className="flex flex-wrap gap-3">
+                {[
+                  { label: "Individual consultations", href: "#individual-fees" },
+                  { label: "Medical aid", href: "#medical-aid" },
+                  { label: "Businesses & groups", href: "#corporate-programmes" },
+                ].map((p) => (
+                  <li key={p.href}>
+                    <a
+                      href={p.href}
+                      className="inline-flex rounded-full border border-forest/25 bg-paper px-5 py-2.5 text-sm font-medium text-forest outline-none motion-safe:transition-colors hover:border-forest hover:bg-white focus-visible:ring-2 focus-visible:ring-leaf"
+                    >
+                      {p.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </Reveal>
+          <Reveal delay={100}>
+            <ImageFrame src={IMAGES.hero.src} alt={IMAGES.hero.alt} priority />
+          </Reveal>
         </div>
       </section>
 
-      <Split id="corporate-programmes" image={images.corporate} alt="A workplace nutrition talk" tint="bg-[#eef4ea]">
-        <h2 id="corporate-programmes-title" className={h2}>Nutrition Solutions for Businesses &amp; Organisations</h2>
-        <p className={sub}>Creating Healthier Workplaces Through Nutrition.</p>
-        <p>Healthy employees contribute to healthier workplaces. Kulungile offers nutrition-related programmes and educational initiatives for organisations looking to encourage healthier eating habits and improve nutrition awareness among their teams and communities.</p>
-        <h3 className="font-semibold">Areas of support</h3>
-        <List items={[
-          "Workplace nutrition education.",
-          "Employee wellness programmes.",
-          "Corporate nutrition talks.",
-          "Group nutrition workshops.",
-          "Nutrition awareness initiatives.",
-          "Tailored nutrition programmes for organisations.",
-        ]} />
-        <h3 className="font-semibold">Programme arrangements</h3>
-        <p>Corporate arrangements can be discussed according to your organisation’s requirements, number of participants and type of programme needed. Suitable arrangements and pricing can be discussed once the practice understands your requirements.</p>
-        <Link href="/contact?enquiry=corporate" className={primary}>Enquire About Corporate Programmes</Link>
-      </Split>
+      {/* 2. Individual fees */}
+      <section id="individual-fees" aria-labelledby="individual-fees-title" className="scroll-mt-24 overflow-x-clip bg-paper py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+          <Reveal>
+            <ImageFrame src={IMAGES.individual.src} alt={IMAGES.individual.alt} offset="left" aspect="aspect-[4/3] sm:aspect-[5/6]" />
+          </Reveal>
+          <Reveal delay={100}>
+            <h2 id="individual-fees-title" className={h2}>Understanding Your Consultation Fees</h2>
+            <p className={sub}>Personalised Nutrition Consultations</p>
+            <div className={`mt-5 space-y-4 ${body}`}>
+              <p>
+                Every individual&rsquo;s nutritional needs are different. For
+                this reason, consultation arrangements are discussed with you
+                during the booking process.
+              </p>
+              <p>
+                When you submit an appointment request, the practice will
+                provide the applicable consultation fee and relevant information
+                before confirming your appointment.
+              </p>
+            </div>
 
-      <Split id="group-programmes" image={images.group} alt="A sports team learning about nutrition" flip>
-        <h2 id="group-programmes-title" className={h2}>Better Nutrition, Stronger Teams.</h2>
-        <p className={sub}>Nutrition Support for Groups, Athletes and Sports Teams.</p>
-        <p>Whether you are part of a sports team, training group or organisation looking to improve your collective nutrition habits, Kulungile can discuss group nutrition arrangements suited to your needs.</p>
-        <h3 className="font-semibold">Areas of support</h3>
-        <List items={[
-          "Group nutrition education.",
-          "Sports nutrition guidance.",
-          "Team nutrition workshops.",
-          "Nutrition guidance for athletes.",
-          "Group consultation arrangements.",
-          "Nutrition awareness and healthy eating sessions.",
-        ]} />
-        <h3 className="font-semibold">Group arrangements</h3>
-        <p>Group and sports team arrangements are discussed according to the group’s size, objectives and type of nutrition support required. Get in touch so the practice can understand your needs and discuss suitable arrangements.</p>
-        <Link href="/contact?enquiry=group" className={primary}>Discuss a Group Programme</Link>
-      </Split>
+            <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Individual consultations are available through</h3>
+            <List items={["Mobile in-person consultations", "Online consultations"]} />
+            <p className="mt-5 text-[15px] leading-relaxed text-forest/75 sm:text-base">
+              For mobile consultations, the dietitian travels to meet clients at
+              a mutually agreed location after the appointment and location
+              have been reviewed and confirmed. Online consultations are also
+              available for clients who prefer remote nutrition guidance.
+            </p>
+            <p className="mt-3 text-sm text-forest/70">
+              A booking request does not automatically confirm an appointment.
+              Learn more about{" "}
+              <Link href="/services#consultations" className={linkClass}>how consultations work</Link> or{" "}
+              <Link href="/areas" className={linkClass}>where we serve</Link>.
+            </p>
+            <p className="mt-7">
+              <Link href={ROUTES.booking} className={`${btnPrimary} focus-visible:ring-offset-paper`}>Book an Appointment</Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
-      <section id="how-it-works" aria-labelledby="how-it-works-title" className="scroll-mt-28 bg-[#f7f3ea]">
-        <div className={`${wrap} py-20 md:py-28`}>
-          <h2 id="how-it-works-title" className={h2}>Getting Started Is Simple.</h2>
-          <p className="mt-4 max-w-2xl leading-relaxed">Whether you are booking an individual consultation or enquiring about a group programme, we will guide you through the next steps.</p>
-          <div className="mt-12 grid gap-16 md:grid-cols-2">
-            <Path title="Individual Consultations" steps={individualSteps} href="/booking" cta="Book an Appointment" />
-            <Path title="Businesses and Groups" steps={groupSteps} href="/contact" cta="Make an Enquiry" />
+      {/* 3. Medical aid */}
+      <section id="medical-aid" aria-labelledby="medical-aid-title" className="scroll-mt-24 overflow-x-clip bg-mist py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+          <Reveal className="lg:order-1">
+            <h2 id="medical-aid-title" className={h2}>Medical Aid Accepted</h2>
+            <p className={sub}>Making Nutrition Care More Accessible.</p>
+            <div className={`mt-5 space-y-4 ${body}`}>
+              <p>
+                Kulungile &ndash; It Is Well Dietitians accepts medical aid.
+                Depending on your medical aid scheme and plan, you may be able
+                to use your available benefits towards your nutrition
+                consultations.
+              </p>
+              <p>
+                We encourage clients to contact their medical aid provider
+                before their appointment to understand their available benefits
+                and any applicable requirements, such as:
+              </p>
+            </div>
+            <List items={MEDICAL_AID_POINTS} />
+            <p role="note" className="mt-6 border-l-2 border-leaf bg-paper/60 py-3 pl-4 pr-3 text-sm leading-relaxed text-forest/80 sm:text-base">
+              Medical aid benefits and coverage vary depending on your scheme and plan. Acceptance of medical aid does not guarantee that every consultation will be covered.
+            </p>
+          </Reveal>
+          <Reveal delay={100} className="lg:order-2">
+            <ImageFrame src={IMAGES.medicalAid.src} alt={IMAGES.medicalAid.alt} aspect="aspect-[4/3] sm:aspect-[5/6]" />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 4. Payment methods */}
+      <section id="payment-methods" aria-labelledby="payment-title" className="scroll-mt-24 bg-paper py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
+          <Reveal>
+            <h2 id="payment-title" className={h2}>Convenient Payment Options</h2>
+            <p className={`mx-auto mt-4 max-w-xl ${body}`}>Kulungile accepts the following payment methods:</p>
+            <ul className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:gap-6">
+              {[
+                { label: "EFT", detail: "Electronic Funds Transfer", Icon: FaUniversity },
+                { label: "Card payments", detail: "Pay by card", Icon: FaCreditCard },
+              ].map(({ label, detail, Icon }) => (
+                <li key={label} className="flex items-center gap-4 rounded-2xl border border-forest/15 px-6 py-5 text-left sm:min-w-[16rem]">
+                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#102f16] via-[#14421A] to-[#25442b] text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span>
+                    <span className="block font-serif text-lg font-semibold text-forest">{label}</span>
+                    <span className="block text-sm text-forest/70">{detail}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 5. Corporate programmes */}
+      <section id="corporate-programmes" aria-labelledby="corporate-title" className="scroll-mt-24 overflow-x-clip bg-mist py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+          <Reveal>
+            <ImageFrame src={IMAGES.corporate.src} alt={IMAGES.corporate.alt} offset="left" aspect="aspect-[4/3] sm:aspect-[5/6]" />
+          </Reveal>
+          <Reveal delay={100}>
+            <h2 id="corporate-title" className={h2}>Nutrition Solutions for Businesses &amp; Organisations</h2>
+            <p className={sub}>Creating Healthier Workplaces Through Nutrition.</p>
+            <p className={`mt-5 ${body}`}>
+              Healthy employees contribute to healthier workplaces. Kulungile
+              offers nutrition-related programmes and educational initiatives
+              for organisations looking to encourage healthier eating habits
+              and improve nutrition awareness among their teams and communities.
+            </p>
+            <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Areas of support</h3>
+            <List items={CORPORATE_AREAS} />
+            <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Programme arrangements</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-forest/80 sm:text-base">
+              Corporate arrangements can be discussed according to the
+              organisation&rsquo;s requirements, number of participants and type
+              of programme needed. The practice can discuss suitable
+              arrangements and provide relevant pricing after understanding
+              your requirements.
+            </p>
+            <p className="mt-7">
+              <Link href={`${ROUTES.contact}?enquiry=corporate`} className={`${btnPrimary} focus-visible:ring-offset-mist`}>
+                Enquire About Corporate Programmes
+              </Link>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. Group & sports */}
+      <section id="group-programmes" aria-labelledby="group-title" className="scroll-mt-24 overflow-x-clip bg-paper py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-10">
+          <Reveal className="lg:order-1">
+            <h2 id="group-title" className={h2}>Better Nutrition, Stronger Teams.</h2>
+            <p className={sub}>Nutrition Support for Groups, Athletes and Sports Teams.</p>
+            <p className={`mt-5 ${body}`}>
+              Whether you are part of a sports team, training group or
+              organisation looking to improve your collective nutrition habits,
+              Kulungile can discuss group nutrition arrangements suited to your
+              needs.
+            </p>
+            <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Areas of support</h3>
+            <List items={GROUP_AREAS} />
+            <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Group arrangements</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-forest/80 sm:text-base">
+              Group and sports team arrangements are discussed according to the
+              group&rsquo;s size, objectives and type of nutrition support
+              required. Please get in touch so the practice can understand your
+              needs and discuss suitable arrangements.
+            </p>
+            <p className="mt-7">
+              <Link href={`${ROUTES.contact}?enquiry=sports`} className={`${btnPrimary} focus-visible:ring-offset-paper`}>
+                Discuss a Group Programme
+              </Link>
+            </p>
+          </Reveal>
+          <Reveal delay={100} className="lg:order-2">
+            <ImageFrame src={IMAGES.group.src} alt={IMAGES.group.alt} aspect="aspect-[4/3] sm:aspect-[5/6]" />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 7. Getting started */}
+      <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-24 bg-mist py-16 sm:py-24 lg:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 id="how-title" className={h2}>Getting Started Is Simple.</h2>
+            <p className={`mt-5 ${body}`}>
+              Whether you are booking an individual consultation or enquiring
+              about a group programme, we will guide you through the next steps.
+            </p>
+          </Reveal>
+
+          <div className="mt-12 grid gap-12 sm:mt-16 lg:grid-cols-2 lg:gap-16">
+            <Reveal className="border-t-2 border-forest pt-6">
+              <p className={eyebrow}>Path A</p>
+              <h3 className="mt-1 font-serif text-2xl font-semibold text-forest sm:text-3xl">Individual Consultations</h3>
+              <div className="mt-8"><NumberedSteps steps={PATH_A} layout="stack" /></div>
+              <p className="mt-8">
+                <Link href={ROUTES.booking} className={`${btnPrimary} focus-visible:ring-offset-mist`}>Book an Appointment</Link>
+              </p>
+            </Reveal>
+            <Reveal delay={100} className="border-t-2 border-leaf pt-6">
+              <p className={eyebrow}>Path B</p>
+              <h3 className="mt-1 font-serif text-2xl font-semibold text-forest sm:text-3xl">Businesses and Groups</h3>
+              <div className="mt-8"><NumberedSteps steps={PATH_B} layout="stack" /></div>
+              <p className="mt-8">
+                <Link
+                  href={ROUTES.contact}
+                  className="inline-flex items-center justify-center rounded-full border border-forest px-8 py-3.5 text-base font-medium text-forest outline-none motion-safe:transition-colors hover:bg-paper focus-visible:ring-2 focus-visible:ring-leaf focus-visible:ring-offset-2 focus-visible:ring-offset-mist"
+                >
+                  Make an Enquiry
+                </Link>
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="cta-title" className="bg-[#14421A] text-white">
-        <div className={`${wrap} py-20 text-center md:py-28`}>
-          <h2 id="cta-title" className={h2}>Let’s Find the Right Nutrition Arrangement for You.</h2>
-          <p className="mx-auto mt-5 max-w-xl leading-relaxed">Whether you are seeking individual nutrition support or exploring a programme for your organisation or team, we would love to hear from you.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link href="/booking" className="rounded-full bg-white px-7 py-3 font-semibold text-[#14421A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Book an Appointment</Link>
-            <Link href="/contact" className="rounded-full border border-white px-7 py-3 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Contact Us</Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCta
+        id="fees-cta-heading"
+        heading="Let’s Find the Right Nutrition Arrangement for You."
+        text="Whether you are seeking individual nutrition support or exploring a programme for your organisation or team, we would love to hear from you."
+        primary={{ label: "Book an Appointment", href: ROUTES.booking }}
+        secondary={{ label: "Contact Us", href: ROUTES.contact }}
+      />
     </main>
   );
 }

@@ -15,8 +15,8 @@ export const navItems: NavItem[] = [
       { label: "For Business & Sports", href: "/services#business-sports" },
     ],
   },
-  { label: "Products", href: "/products" },
-  { label: "Resources", href: "/resources" },
+  // { label: "Products", href: "/products" },
+  { label: "Events", href: "/events" },
   { label: "About", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

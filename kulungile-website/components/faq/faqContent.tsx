@@ -15,7 +15,7 @@ export type FaqCategory = { id: string; title: string; items: FaqItem[] };
 
 const SERVICES_HREF: string | null = "/services"; // verify against your routes
 /** TODO: set to the Fees page route once it exists. Until then "Fees page" shows as plain text. */
-const FEES_HREF: string | null = null;
+export const FEES_HREF: string | null = null;
 
 const link = (label: string, href: string | null) => (href ? `[${label}](${href})` : label);
 

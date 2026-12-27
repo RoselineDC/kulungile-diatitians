@@ -9,7 +9,7 @@ import type { StaticImageData } from "next/image";
 export type FooterLink = { label: string; href: string | null };
 
 export const LOGO: { src: StaticImageData | string; alt: string } = {
-  src: "/",
+  src: "/logo.jpg",
   alt: "Kulungile – It Is Well Dietitians logo",
 };
 
@@ -25,7 +25,7 @@ export const EXPLORE_LINKS: FooterLink[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "Resources", href: "/resources" },
+  { label: "Events", href: "/events" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

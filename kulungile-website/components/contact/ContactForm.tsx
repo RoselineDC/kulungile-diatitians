@@ -20,9 +20,9 @@ import {
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export default function ContactForm() {
+export default function ContactForm({ initialEnquiryType = "" }: { initialEnquiryType?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [values, setValues] = useState<ContactValues>(emptyContact);
+  const [values, setValues] = useState<ContactValues>({ ...emptyContact, enquiryType: initialEnquiryType });
   const [errors, setErrors] = useState<ContactErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState("");
