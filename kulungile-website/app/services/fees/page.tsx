@@ -23,6 +23,10 @@ const IMAGES = {
   group: { src: "/fees/group.jpg", alt: "A sports team enjoying a healthy meal together" },
 };
 
+// Add confirmed fees only. While this list is empty, no fee list is shown.
+// Example row: { label: "Initial consultation", price: "R000", note: "Optional detail" }
+const FEES: { label: string; price: string; note?: string }[] = [];
+
 const eyebrow = "text-sm font-medium uppercase tracking-[0.18em] text-leaf";
 const h2 = "font-serif text-3xl font-semibold leading-tight tracking-tight text-forest sm:text-4xl lg:text-5xl";
 const sub = "mt-4 font-serif text-xl italic leading-snug text-leaf sm:text-2xl";
@@ -155,6 +159,23 @@ export default function FeesPage() {
                 before confirming your appointment.
               </p>
             </div>
+
+            {FEES.length > 0 ? (
+              <div className="mt-7">
+                <h3 className="text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Consultation fees</h3>
+                <dl className="mt-4 divide-y divide-forest/15 border-y border-forest/15">
+                  {FEES.map((f) => (
+                    <div key={f.label} className="flex items-baseline justify-between gap-6 py-4">
+                      <div>
+                        <dt className="font-medium text-forest">{f.label}</dt>
+                        {f.note ? <dd className="mt-1 text-sm text-forest/70">{f.note}</dd> : null}
+                      </div>
+                      <dd className="shrink-0 font-serif text-xl text-forest">{f.price}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ) : null}
 
             <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Individual consultations are available through</h3>
             <List items={["Mobile in-person consultations", "Online consultations"]} />
