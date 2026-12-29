@@ -96,8 +96,8 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center justify-end gap-1 lg:flex-1">
-            <Link href="/resources" className={`lg:hidden ${linkClass("/resources")}`}>
-              events
+            <Link href="/events" className={`lg:hidden ${linkClass("/resources")}`}>
+              Events
             </Link>
 
             {utilityLinks.map(({ label, href, Icon }) => (
