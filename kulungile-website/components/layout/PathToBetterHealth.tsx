@@ -101,7 +101,7 @@ type PathToBetterHealthProps = {
 };
 
 export default function PathToBetterHealth({
-  bookingHref = "#",
+  bookingHref = "/booking",
 }: PathToBetterHealthProps) {
   const { ref, inView } = useInView<HTMLOListElement>();
 
