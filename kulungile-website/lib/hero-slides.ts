@@ -25,7 +25,7 @@ export const heroSlides: Slide[] = [
     copy: "A balanced meal can include vegetables. protein. carbohydrates. healthy fats. and nourishing fluids. Understanding the role of each food group can help you create meals that support energy. wellbeing. enjoyment. and your individual nutritional needs.",
     image: "/hero/reach.jpg",
     alt: "The dietitian presenting a colourful South African inspired meal to a small group",
-    href: "/resources",
+    href: "/services",
     cta: "Explore balanced nutrition",
   },
   {
@@ -52,7 +52,7 @@ export const heroSlides: Slide[] = [
     copy: "Sports nutrition can support training. performance. recovery. energy. strength. and overall wellbeing. Our guidance helps you understand how to fuel your body before activity. during demanding sessions. and after exercise while respecting your goals and individual needs.",
     image: "/hero/slide-5-sports-nutrition.jpg",
     alt: "An athlete preparing a nourishing meal after training with a water bottle nearby",
-    href: "/services/business-sports",
+    href: "/services#business-sports",
     cta: "Explore sports nutrition",
   },
   {
@@ -61,7 +61,7 @@ export const heroSlides: Slide[] = [
     copy: "Corporate wellness can help organisations create healthier and more informed working environments. Our nutrition talks. wellness sessions. and practical programmes support employees with realistic guidance that can improve everyday food choices. energy. wellbeing. and workplace engagement.",
     image: "/hero/Meeting.png",
     alt: "A workplace nutrition discussion with professional adults and a healthy snack display",
-    href: "/services/business-sports",
+    href: "/services#business-sports",
     cta: "Explore corporate wellness",
   },
 ];

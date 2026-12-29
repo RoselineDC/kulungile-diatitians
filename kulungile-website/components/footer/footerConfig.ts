@@ -43,7 +43,7 @@ export const BOOKING_HREF = "/booking";
 // TODO: fill in confirmed practice details only.
 export const CONTACT = {
   phone:"+27 83480 3039", // e.g. "+27 00 000 0000"
-  email:"Melissa.ndlovhu@kulungiledieticians.co.za", // e.g. "hello@example.com"
+  email:"Melissa.ndlovu@kulungiledieticians.co.za", // e.g. "hello@example.com"
   whatsappNumber:"+27 83480 3039", // digits with country code, e.g. "27000000000"
   address: "Mobile Consultation Locations",
 };
