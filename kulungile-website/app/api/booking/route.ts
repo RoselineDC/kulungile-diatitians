@@ -35,6 +35,7 @@ export async function POST(req: Request) {
       "A visitor has REQUESTED an appointment. Nothing has been confirmed with them yet.",
       "",
       `Consultation: ${label(CONSULTATION_TYPES, v.consultationType)}`,
+      `Listed fee: ${CONSULTATION_TYPES.find((t) => t.id === v.consultationType)?.price ?? "n/a"} (fee to be confirmed with the client)`,
       `Format: ${label(CONSULTATION_FORMATS, v.format)}`,
       `Preferred date: ${v.date}`,
       `Preferred time of day: ${label(TIME_WINDOWS, v.timeWindow)}`,

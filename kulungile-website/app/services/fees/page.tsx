@@ -3,6 +3,7 @@ import Link from "next/link";
 import { FaCreditCard, FaUniversity } from "react-icons/fa";
 import Reveal from "@/components/about/Reveal";
 import { ROUTES } from "@/components/contact/contactConfig";
+import { FEES } from "@/components/fees/feesData";
 import ClosingCta from "@/components/shared/ClosingCta";
 import ImageFrame from "@/components/shared/ImageFrame";
 import NumberedSteps from "@/components/shared/NumberedSteps";
@@ -22,42 +23,6 @@ const IMAGES = {
   corporate: { src: "/fees/corporate.jpg", alt: "Colleagues taking part in a workplace nutrition session" },
   group: { src: "/fees/group.jpg", alt: "A sports team enjoying a healthy meal together" },
 };
-
-// Published consultation fees. Prices are "from" (starting) prices.
-type Fee = {
-  name: string;
-  from: string;
-  unit?: string;
-  details: string[]; // duration, format, suitability
-  includes: string[];
-};
-
-const FEES: Fee[] = [
-  {
-    name: "First Consultation",
-    from: "R750",
-    unit: "per session",
-    details: ["60 minutes", "In person", "All conditions"],
-    includes: [
-      "Nutritional assessment (body composition, dietary history and habits, and clinical signs)",
-      "Nutrition counselling and management",
-      "Personalised meal plan and diet sheet",
-      "Recipes",
-      "Goal and habit tracker",
-    ],
-  },
-  {
-    name: "Follow-Up Consultation",
-    from: "R400",
-    details: ["60 minutes", "In person", "All conditions"],
-    includes: [
-      "Body composition tracking",
-      "Meal plan adjustments if needed",
-      "Habit and goal tracking",
-      "Coaching and support",
-    ],
-  },
-];
 
 const eyebrow = "text-sm font-medium uppercase tracking-[0.18em] text-leaf";
 const h2 = "font-serif text-3xl font-semibold leading-tight tracking-tight text-forest sm:text-4xl lg:text-5xl";
@@ -186,31 +151,7 @@ export default function FeesPage() {
                 during the booking process.
               </p>
               <p>
-                Our consultation fees are listed below and are starting prices. The practice will confirm the applicable fee with you before confirming your appointment.
-              </p>
-            </div>
-
-            <div className="mt-8">
-              <h3 className="text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Consultation fees</h3>
-              <ul className="mt-4 divide-y divide-forest/15 border-y border-forest/15">
-                {FEES.map((fee) => (
-                  <li key={fee.name} className="py-6">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                      <h4 className="font-serif text-xl font-semibold text-forest sm:text-2xl">{fee.name}</h4>
-                      <p className="text-forest">
-                        <span className="text-sm text-forest/60">From </span>
-                        <span className="font-serif text-3xl font-semibold">{fee.from}</span>
-                        {fee.unit ? <span className="text-sm text-forest/60"> {fee.unit}</span> : null}
-                      </p>
-                    </div>
-                    <p className="mt-1 text-sm text-forest/65">{fee.details.join(" · ")}</p>
-                    <p className="mt-4 text-sm font-medium text-forest">Includes:</p>
-                    <List items={fee.includes} />
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-sm text-forest/70">
-                The fees above are for in-person consultations. Fees for online consultations are communicated during the booking process.
+                Our consultation fees are listed in the fees section below and are starting prices. The practice will confirm the applicable fee with you before confirming your appointment.
               </p>
             </div>
 
@@ -265,29 +206,59 @@ export default function FeesPage() {
         </div>
       </section>
 
-      {/* 4. Payment methods */}
-      <section id="payment-methods" aria-labelledby="payment-title" className="scroll-mt-24 bg-paper py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-5 text-center sm:px-8">
-          <Reveal>
-            <h2 id="payment-title" className={h2}>Convenient Payment Options</h2>
-            <p className={`mx-auto mt-4 max-w-xl ${body}`}>Kulungile accepts the following payment methods:</p>
-            <ul className="mt-8 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:gap-6">
-              {[
-                { label: "EFT", detail: "Electronic Funds Transfer", Icon: FaUniversity },
-                { label: "Card payments", detail: "Pay by card", Icon: FaCreditCard },
-              ].map(({ label, detail, Icon }) => (
-                <li key={label} className="flex items-center gap-4 rounded-2xl border border-forest/15 px-6 py-5 text-left sm:min-w-[16rem]">
-                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#102f16] via-[#14421A] to-[#25442b] text-white">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block font-serif text-lg font-semibold text-forest">{label}</span>
-                    <span className="block text-sm text-forest/70">{detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+      {/* 4. Fees and payment options: 3 across on desktop, fees then payment on tablet, stacked blocks on mobile */}
+      <section id="payment-methods" aria-labelledby="payment-title" className="scroll-mt-24 bg-paper py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <h2 id="payment-title" className="sr-only">Consultation fees and payment options</h2>
+
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {FEES.map((fee, i) => (
+              <li key={fee.id}>
+                <Reveal delay={i * 80} className="h-full">
+                  <div className="flex h-full flex-col rounded-2xl border border-forest/15 bg-white p-6 sm:p-8">
+                    <h3 className="font-serif text-2xl font-semibold text-forest">{fee.name}</h3>
+                    <p className="mt-3 text-forest">
+                      <span className="text-sm text-forest/60">From </span>
+                      <span className="font-serif text-4xl font-semibold">{fee.from}</span>
+                      {fee.unit ? <span className="text-sm text-forest/60"> {fee.unit}</span> : null}
+                    </p>
+                    <p className="mt-2 text-sm text-forest/65">{fee.details.join(" · ")}</p>
+                    <h4 className="mt-6 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Includes</h4>
+                    <List items={fee.includes} />
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+
+            <li className="md:col-span-2 lg:col-span-1">
+              <Reveal delay={160} className="h-full">
+                <div className="flex h-full flex-col rounded-2xl border border-forest/15 bg-mist p-6 sm:p-8">
+                  <h3 className="font-serif text-2xl font-semibold text-forest">Convenient Payment Options</h3>
+                  <p className="mt-3 text-base leading-relaxed text-forest/80">Kulungile accepts the following payment methods:</p>
+                  <ul className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-1">
+                    {[
+                      { label: "EFT", detail: "Electronic Funds Transfer", Icon: FaUniversity },
+                      { label: "Card payments", detail: "Pay by card", Icon: FaCreditCard },
+                    ].map(({ label, detail, Icon }) => (
+                      <li key={label} className="flex items-center gap-4 rounded-xl bg-paper px-5 py-4">
+                        <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#102f16] via-[#14421A] to-[#25442b] text-white">
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span>
+                          <span className="block font-serif text-lg font-semibold text-forest">{label}</span>
+                          <span className="block text-sm text-forest/70">{detail}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            </li>
+          </ul>
+
+          <p className="mt-6 text-sm text-forest/70">
+            The fees above are starting prices for in-person consultations. Fees for online consultations are communicated during the booking process.
+          </p>
         </div>
       </section>
 

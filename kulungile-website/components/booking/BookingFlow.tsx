@@ -37,6 +37,7 @@ function Choice({
   onChange,
   title,
   description,
+  price,
 }: {
   name: string;
   value: string;
@@ -44,6 +45,7 @@ function Choice({
   onChange: (v: string) => void;
   title: string;
   description?: string;
+  price?: string;
 }) {
   return (
     <label className="flex cursor-pointer items-start gap-4 rounded-2xl border border-forest/20 bg-white p-5 motion-safe:transition-colors hover:border-leaf has-[:checked]:border-forest has-[:checked]:bg-mist has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-leaf">
@@ -55,9 +57,12 @@ function Choice({
         onChange={() => onChange(value)}
         className="mt-1 h-4 w-4 shrink-0 accent-[#14421A]"
       />
-      <span>
-        <span className="block font-medium text-forest">{title}</span>
-        {description ? <span className="mt-1 block text-sm leading-relaxed text-forest/70">{description}</span> : null}
+      <span className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <span className="min-w-0">
+          <span className="block font-medium text-forest">{title}</span>
+          {description ? <span className="mt-1 block text-sm leading-relaxed text-forest/70">{description}</span> : null}
+        </span>
+        {price ? <span className="shrink-0 font-serif text-lg text-forest">{price}</span> : null}
       </span>
     </label>
   );
@@ -141,7 +146,8 @@ export default function BookingFlow() {
     }
   }
 
-  const typeLabel = CONSULTATION_TYPES.find((t) => t.id === values.consultationType)?.label ?? "";
+  const selectedType = CONSULTATION_TYPES.find((t) => t.id === values.consultationType);
+  const typeLabel = selectedType ? `${selectedType.label} (${selectedType.price})` : "";
   const formatLabel = CONSULTATION_FORMATS.find((f) => f.id === values.format)?.label ?? "";
   const timeLabel = TIME_WINDOWS.find((t) => t.id === values.timeWindow)?.label ?? "";
   const dateLabel = values.date
@@ -230,9 +236,16 @@ export default function BookingFlow() {
             <Group legend="Consultation type" id="consultationType" error={errors.consultationType}>
               {CONSULTATION_TYPES.map((t) => (
                 <Choice key={t.id} name="consultationType" value={t.id} checked={values.consultationType === t.id}
-                  onChange={set("consultationType")} title={t.label} description={t.description} />
+                  onChange={set("consultationType")} title={t.label} description={t.description} price={t.price} />
               ))}
             </Group>
+          )}
+          {step === 1 && (
+            <p className="text-sm leading-relaxed text-forest/70">
+              Prices are starting fees for in-person consultations. The practice confirms the applicable fee with
+              you before confirming your appointment. Fees for online consultations are communicated during the
+              booking process.
+            </p>
           )}
 
           {step === 2 && (
