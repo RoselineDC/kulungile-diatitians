@@ -23,9 +23,41 @@ const IMAGES = {
   group: { src: "/fees/group.jpg", alt: "A sports team enjoying a healthy meal together" },
 };
 
-// Add confirmed fees only. While this list is empty, no fee list is shown.
-// Example row: { label: "Initial consultation", price: "R000", note: "Optional detail" }
-const FEES: { label: string; price: string; note?: string }[] = [];
+// Published consultation fees. Prices are "from" (starting) prices.
+type Fee = {
+  name: string;
+  from: string;
+  unit?: string;
+  details: string[]; // duration, format, suitability
+  includes: string[];
+};
+
+const FEES: Fee[] = [
+  {
+    name: "First Consultation",
+    from: "R750",
+    unit: "per session",
+    details: ["60 minutes", "In person", "All conditions"],
+    includes: [
+      "Nutritional assessment (body composition, dietary history and habits, and clinical signs)",
+      "Nutrition counselling and management",
+      "Personalised meal plan and diet sheet",
+      "Recipes",
+      "Goal and habit tracker",
+    ],
+  },
+  {
+    name: "Follow-Up Consultation",
+    from: "R400",
+    details: ["60 minutes", "In person", "All conditions"],
+    includes: [
+      "Body composition tracking",
+      "Meal plan adjustments if needed",
+      "Habit and goal tracking",
+      "Coaching and support",
+    ],
+  },
+];
 
 const eyebrow = "text-sm font-medium uppercase tracking-[0.18em] text-leaf";
 const h2 = "font-serif text-3xl font-semibold leading-tight tracking-tight text-forest sm:text-4xl lg:text-5xl";
@@ -154,28 +186,33 @@ export default function FeesPage() {
                 during the booking process.
               </p>
               <p>
-                When you submit an appointment request, the practice will
-                provide the applicable consultation fee and relevant information
-                before confirming your appointment.
+                Our consultation fees are listed below and are starting prices. The practice will confirm the applicable fee with you before confirming your appointment.
               </p>
             </div>
 
-            {FEES.length > 0 ? (
-              <div className="mt-7">
-                <h3 className="text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Consultation fees</h3>
-                <dl className="mt-4 divide-y divide-forest/15 border-y border-forest/15">
-                  {FEES.map((f) => (
-                    <div key={f.label} className="flex items-baseline justify-between gap-6 py-4">
-                      <div>
-                        <dt className="font-medium text-forest">{f.label}</dt>
-                        {f.note ? <dd className="mt-1 text-sm text-forest/70">{f.note}</dd> : null}
-                      </div>
-                      <dd className="shrink-0 font-serif text-xl text-forest">{f.price}</dd>
+            <div className="mt-8">
+              <h3 className="text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Consultation fees</h3>
+              <ul className="mt-4 divide-y divide-forest/15 border-y border-forest/15">
+                {FEES.map((fee) => (
+                  <li key={fee.name} className="py-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                      <h4 className="font-serif text-xl font-semibold text-forest sm:text-2xl">{fee.name}</h4>
+                      <p className="text-forest">
+                        <span className="text-sm text-forest/60">From </span>
+                        <span className="font-serif text-3xl font-semibold">{fee.from}</span>
+                        {fee.unit ? <span className="text-sm text-forest/60"> {fee.unit}</span> : null}
+                      </p>
                     </div>
-                  ))}
-                </dl>
-              </div>
-            ) : null}
+                    <p className="mt-1 text-sm text-forest/65">{fee.details.join(" · ")}</p>
+                    <p className="mt-4 text-sm font-medium text-forest">Includes:</p>
+                    <List items={fee.includes} />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-sm text-forest/70">
+                The fees above are for in-person consultations. Fees for online consultations are communicated during the booking process.
+              </p>
+            </div>
 
             <h3 className="mt-7 text-sm font-medium uppercase tracking-[0.18em] text-forest/60">Individual consultations are available through</h3>
             <List items={["Mobile in-person consultations", "Online consultations"]} />
